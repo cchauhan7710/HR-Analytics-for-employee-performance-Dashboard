@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import {
   X,
   PlusCircle,
-  Star,
+  ClipboardCheck,
   Calendar,
   CheckSquare,
   UserPlus,
@@ -183,7 +183,7 @@ export default function DataEntryModal({
   };
 
   const tabs = [
-    { id: "review", label: "Appraisal Review", icon: Star },
+    { id: "review", label: "Appraisal Review", icon: ClipboardCheck },
     { id: "attendance", label: "Attendance Log", icon: Calendar },
     { id: "task", label: "Task Assignment", icon: CheckSquare },
     { id: "employee", label: "New Employee", icon: UserPlus },
@@ -202,13 +202,13 @@ export default function DataEntryModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/70 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="relative w-full max-w-[1100px] max-h-[85vh] flex flex-col overflow-hidden rounded-[24px] border border-[#1d3557] bg-[#061827] shadow-[0_30px_90px_rgba(1,8,18,0.9)] animate-in zoom-in-95 duration-200">
+      <div className="relative w-full max-w-[1100px] max-h-[85vh] flex flex-col overflow-hidden rounded-[24px] border border-[#3e5150] bg-[#061827] shadow-[0_30px_90px_rgba(1,8,18,0.9)] animate-in zoom-in-95 duration-200">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#12304d] bg-[#0a1d31] px-5 sm:px-7 py-4 sm:py-5">
+        <div className="flex items-center justify-between border-b border-[#3d4646] bg-[#0a1d31] px-5 sm:px-7 py-4 sm:py-5">
           <div className="flex items-center gap-3 sm:gap-4">
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-transparent p-0 shadow-none">
               <img
-                src="/image.png"
+                src="/premium-logo.png"
                 alt="HR Pulse logo"
                 className="h-12 w-12 object-contain drop-shadow-[0_8px_18px_rgba(14,165,233,0.55)]"
               />
@@ -226,14 +226,14 @@ export default function DataEntryModal({
 
           <button
             onClick={onClose}
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#1d3557] bg-[#0d2340] text-slate-300 transition-colors cursor-pointer hover:bg-[#132d4d] hover:text-white"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#3e5150] bg-[#0d2340] text-slate-300 transition-colors cursor-pointer hover:bg-[#132d4d] hover:text-white"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Mode Selector Tabs */}
-        <div className="flex gap-2 overflow-x-auto border-b border-[#12304d] bg-[#0b1e30] px-4 sm:px-6 pt-3 text-sm font-bold">
+        <div className="flex gap-2 overflow-x-auto border-b border-[#3d4646] bg-[#0b1e30] px-4 sm:px-6 pt-3 text-sm font-bold">
           {tabs.map((tab) => {
             const Icon = tab.icon;
             const isActive = mode === tab.id;
@@ -247,11 +247,11 @@ export default function DataEntryModal({
                 }}
                 className={`flex items-center gap-2 whitespace-nowrap border-b-2 px-4 pb-3 pt-1 transition-all cursor-pointer ${
                   isActive
-                    ? "border-blue-500 bg-[#0d2642] text-blue-300"
+                    ? "border-slate-500 bg-[#283b4f] text-slate-300"
                     : "border-transparent text-slate-300 hover:text-white hover:bg-[#112844]"
                 }`}
               >
-                <Icon className={`w-4 h-4 ${isActive ? "text-blue-300" : "text-slate-400"}`} />
+                <Icon className={`w-4 h-4 ${isActive ? "text-slate-300" : "text-slate-400"}`} />
                 <span>{tab.label}</span>
               </button>
             );
@@ -293,7 +293,7 @@ export default function DataEntryModal({
                       placeholder="e.g. EMP001"
                       value={revEmpId}
                       onChange={(e) => setRevEmpId(e.target.value.toUpperCase())}
-                      className="w-full rounded-xl border px-3.5 py-2 text-xs font-metric font-semibold border-slate-200 bg-slate-50/60 text-slate-900 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-white focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30 focus:outline-none"
+                      className="w-full rounded-xl border px-3.5 py-2 text-xs font-metric font-semibold border-slate-200 bg-slate-50/60 text-slate-900 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-white focus:border-[#59718a] focus:ring-1 focus:ring-[#59718a]/30 focus:outline-none"
                     />
                   </div>
                   <div>
@@ -306,7 +306,7 @@ export default function DataEntryModal({
                       placeholder="e.g. 2026-H1 or 2026-Q1"
                       value={revPeriod}
                       onChange={(e) => setRevPeriod(e.target.value)}
-                      className="w-full rounded-xl border px-3.5 py-2 text-xs font-metric font-semibold border-slate-200 bg-slate-50/60 text-slate-900 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-white focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30 focus:outline-none"
+                      className="w-full rounded-xl border px-3.5 py-2 text-xs font-metric font-semibold border-slate-200 bg-slate-50/60 text-slate-900 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-white focus:border-[#59718a] focus:ring-1 focus:ring-[#59718a]/30 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -321,7 +321,7 @@ export default function DataEntryModal({
                       required
                       value={revDate}
                       onChange={(e) => setRevDate(e.target.value)}
-                      className="w-full rounded-xl border px-3 py-2 text-xs font-metric font-semibold border-slate-200 bg-slate-50/60 text-slate-900 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-white focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30 focus:outline-none"
+                      className="w-full rounded-xl border px-3 py-2 text-xs font-metric font-semibold border-slate-200 bg-slate-50/60 text-slate-900 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-white focus:border-[#59718a] focus:ring-1 focus:ring-[#59718a]/30 focus:outline-none"
                     />
                   </div>
                   <div>
@@ -336,7 +336,7 @@ export default function DataEntryModal({
                       required
                       value={revRating}
                       onChange={(e) => setRevRating(e.target.value)}
-                      className="w-full rounded-xl border px-3 py-2 text-xs font-metric font-semibold border-slate-200 bg-slate-50/60 text-slate-900 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-white focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30 focus:outline-none"
+                      className="w-full rounded-xl border px-3 py-2 text-xs font-metric font-semibold border-slate-200 bg-slate-50/60 text-slate-900 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-white focus:border-[#59718a] focus:ring-1 focus:ring-[#59718a]/30 focus:outline-none"
                     />
                   </div>
                   <div>
@@ -351,7 +351,7 @@ export default function DataEntryModal({
                       required
                       value={revGoals}
                       onChange={(e) => setRevGoals(e.target.value)}
-                      className="w-full rounded-xl border px-3 py-2 text-xs font-metric font-semibold border-slate-200 bg-slate-50/60 text-slate-900 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-white focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30 focus:outline-none"
+                      className="w-full rounded-xl border px-3 py-2 text-xs font-metric font-semibold border-slate-200 bg-slate-50/60 text-slate-900 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-white focus:border-[#59718a] focus:ring-1 focus:ring-[#59718a]/30 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -365,7 +365,7 @@ export default function DataEntryModal({
                     placeholder="Key accomplishments, core strengths, and recommended development areas..."
                     value={revSummary}
                     onChange={(e) => setRevSummary(e.target.value)}
-                    className="w-full rounded-xl border px-3.5 py-2 text-xs border-slate-200 bg-slate-50/60 text-slate-900 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-white focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30 focus:outline-none"
+                    className="w-full rounded-xl border px-3.5 py-2 text-xs border-slate-200 bg-slate-50/60 text-slate-900 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-white focus:border-[#59718a] focus:ring-1 focus:ring-[#59718a]/30 focus:outline-none"
                   />
                 </div>
               </>
@@ -385,7 +385,7 @@ export default function DataEntryModal({
                       placeholder="e.g. EMP001"
                       value={attEmpId}
                       onChange={(e) => setAttEmpId(e.target.value.toUpperCase())}
-                      className="w-full rounded-xl border px-3.5 py-2 text-xs font-metric font-semibold border-slate-200 bg-slate-50/60 text-slate-900 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-white focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30 focus:outline-none"
+                      className="w-full rounded-xl border px-3.5 py-2 text-xs font-metric font-semibold border-slate-200 bg-slate-50/60 text-slate-900 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-white focus:border-[#59718a] focus:ring-1 focus:ring-[#59718a]/30 focus:outline-none"
                     />
                   </div>
                   <div>
@@ -398,7 +398,7 @@ export default function DataEntryModal({
                       placeholder="e.g. 2026-01"
                       value={attMonth}
                       onChange={(e) => setAttMonth(e.target.value)}
-                      className="w-full rounded-xl border px-3.5 py-2 text-xs font-metric font-semibold border-slate-200 bg-slate-50/60 text-slate-900 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-white focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30 focus:outline-none"
+                      className="w-full rounded-xl border px-3.5 py-2 text-xs font-metric font-semibold border-slate-200 bg-slate-50/60 text-slate-900 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-white focus:border-[#59718a] focus:ring-1 focus:ring-[#59718a]/30 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -414,7 +414,7 @@ export default function DataEntryModal({
                       required
                       value={attWorking}
                       onChange={(e) => setAttWorking(e.target.value)}
-                      className="w-full rounded-xl border px-2.5 py-2 text-xs font-metric font-semibold border-slate-200 bg-slate-50/60 text-slate-900 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-white focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30 focus:outline-none"
+                      className="w-full rounded-xl border px-2.5 py-2 text-xs font-metric font-semibold border-slate-200 bg-slate-50/60 text-slate-900 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-white focus:border-[#59718a] focus:ring-1 focus:ring-[#59718a]/30 focus:outline-none"
                     />
                   </div>
                   <div>
@@ -427,7 +427,7 @@ export default function DataEntryModal({
                       required
                       value={attPresent}
                       onChange={(e) => setAttPresent(e.target.value)}
-                      className="w-full rounded-xl border px-2.5 py-2 text-xs font-metric font-semibold border-slate-200 bg-slate-50/60 text-slate-900 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-white focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30 focus:outline-none"
+                      className="w-full rounded-xl border px-2.5 py-2 text-xs font-metric font-semibold border-slate-200 bg-slate-50/60 text-slate-900 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-white focus:border-[#59718a] focus:ring-1 focus:ring-[#59718a]/30 focus:outline-none"
                     />
                   </div>
                   <div>
@@ -440,7 +440,7 @@ export default function DataEntryModal({
                       required
                       value={attAbsent}
                       onChange={(e) => setAttAbsent(e.target.value)}
-                      className="w-full rounded-xl border px-2.5 py-2 text-xs font-metric font-semibold border-slate-200 bg-slate-50/60 text-slate-900 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-white focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30 focus:outline-none"
+                      className="w-full rounded-xl border px-2.5 py-2 text-xs font-metric font-semibold border-slate-200 bg-slate-50/60 text-slate-900 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-white focus:border-[#59718a] focus:ring-1 focus:ring-[#59718a]/30 focus:outline-none"
                     />
                   </div>
                   <div>
@@ -453,7 +453,7 @@ export default function DataEntryModal({
                       required
                       value={attLeave}
                       onChange={(e) => setAttLeave(e.target.value)}
-                      className="w-full rounded-xl border px-2.5 py-2 text-xs font-metric font-semibold border-slate-200 bg-slate-50/60 text-slate-900 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-white focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30 focus:outline-none"
+                      className="w-full rounded-xl border px-2.5 py-2 text-xs font-metric font-semibold border-slate-200 bg-slate-50/60 text-slate-900 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-white focus:border-[#59718a] focus:ring-1 focus:ring-[#59718a]/30 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -495,7 +495,7 @@ export default function DataEntryModal({
                       placeholder="e.g. EMP001"
                       value={taskEmpId}
                       onChange={(e) => setTaskEmpId(e.target.value.toUpperCase())}
-                      className="w-full rounded-xl border px-3.5 py-2 text-xs font-metric font-semibold border-slate-200 bg-slate-50/60 text-slate-900 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-white focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30 focus:outline-none"
+                      className="w-full rounded-xl border px-3.5 py-2 text-xs font-metric font-semibold border-slate-200 bg-slate-50/60 text-slate-900 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-white focus:border-[#59718a] focus:ring-1 focus:ring-[#59718a]/30 focus:outline-none"
                     />
                   </div>
                   <div>
@@ -507,7 +507,7 @@ export default function DataEntryModal({
                       placeholder="e.g. TSK-001-11"
                       value={taskId}
                       onChange={(e) => setTaskId(e.target.value)}
-                      className="w-full rounded-xl border px-3.5 py-2 text-xs font-metric font-semibold border-slate-200 bg-slate-50/60 text-slate-900 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-white focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30 focus:outline-none"
+                      className="w-full rounded-xl border px-3.5 py-2 text-xs font-metric font-semibold border-slate-200 bg-slate-50/60 text-slate-900 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-white focus:border-[#59718a] focus:ring-1 focus:ring-[#59718a]/30 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -522,7 +522,7 @@ export default function DataEntryModal({
                       required
                       value={taskAssigned}
                       onChange={(e) => setTaskAssigned(e.target.value)}
-                      className="w-full rounded-xl border px-2.5 py-2 text-xs font-metric font-semibold border-slate-200 bg-slate-50/60 text-slate-900 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-white focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30 focus:outline-none"
+                      className="w-full rounded-xl border px-2.5 py-2 text-xs font-metric font-semibold border-slate-200 bg-slate-50/60 text-slate-900 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-white focus:border-[#59718a] focus:ring-1 focus:ring-[#59718a]/30 focus:outline-none"
                     />
                   </div>
                   <div>
@@ -534,7 +534,7 @@ export default function DataEntryModal({
                       required
                       value={taskDue}
                       onChange={(e) => setTaskDue(e.target.value)}
-                      className="w-full rounded-xl border px-2.5 py-2 text-xs font-metric font-semibold border-slate-200 bg-slate-50/60 text-slate-900 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-white focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30 focus:outline-none"
+                      className="w-full rounded-xl border px-2.5 py-2 text-xs font-metric font-semibold border-slate-200 bg-slate-50/60 text-slate-900 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-white focus:border-[#59718a] focus:ring-1 focus:ring-[#59718a]/30 focus:outline-none"
                     />
                   </div>
                   <div>
@@ -545,7 +545,7 @@ export default function DataEntryModal({
                       type="date"
                       value={taskCompleted}
                       onChange={(e) => setTaskCompleted(e.target.value)}
-                      className="w-full rounded-xl border px-2.5 py-2 text-xs font-metric font-semibold border-slate-200 bg-slate-50/60 text-slate-900 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-white focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30 focus:outline-none"
+                      className="w-full rounded-xl border px-2.5 py-2 text-xs font-metric font-semibold border-slate-200 bg-slate-50/60 text-slate-900 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-white focus:border-[#59718a] focus:ring-1 focus:ring-[#59718a]/30 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -558,7 +558,7 @@ export default function DataEntryModal({
                     <select
                       value={taskStatus}
                       onChange={(e) => setTaskStatus(e.target.value)}
-                      className="w-full rounded-xl border px-3 py-2 text-xs font-semibold cursor-pointer border-slate-200 bg-slate-50/60 text-slate-900 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-white focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30 focus:outline-none"
+                      className="w-full rounded-xl border px-3 py-2 text-xs font-semibold cursor-pointer border-slate-200 bg-slate-50/60 text-slate-900 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-white focus:border-[#59718a] focus:ring-1 focus:ring-[#59718a]/30 focus:outline-none"
                     >
                       <option value="In Progress">In Progress</option>
                       <option value="Completed">Completed</option>
@@ -573,7 +573,7 @@ export default function DataEntryModal({
                     <select
                       value={taskPriority}
                       onChange={(e) => setTaskPriority(e.target.value)}
-                      className="w-full rounded-xl border px-3 py-2 text-xs font-semibold cursor-pointer border-slate-200 bg-slate-50/60 text-slate-900 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-white focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30 focus:outline-none"
+                      className="w-full rounded-xl border px-3 py-2 text-xs font-semibold cursor-pointer border-slate-200 bg-slate-50/60 text-slate-900 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-white focus:border-[#59718a] focus:ring-1 focus:ring-[#59718a]/30 focus:outline-none"
                     >
                       <option value="Low">Low</option>
                       <option value="Medium">Medium</option>
@@ -599,7 +599,7 @@ export default function DataEntryModal({
                       placeholder="e.g. EMP301"
                       value={empId}
                       onChange={(e) => setEmpId(e.target.value.toUpperCase())}
-                      className="w-full rounded-xl border px-3.5 py-2 text-xs font-metric font-semibold border-slate-200 bg-slate-50/60 text-slate-900 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-white focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30 focus:outline-none"
+                      className="w-full rounded-xl border px-3.5 py-2 text-xs font-metric font-semibold border-slate-200 bg-slate-50/60 text-slate-900 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-white focus:border-[#59718a] focus:ring-1 focus:ring-[#59718a]/30 focus:outline-none"
                     />
                   </div>
                   <div>
@@ -609,7 +609,7 @@ export default function DataEntryModal({
                     <select
                       value={empDept}
                       onChange={(e) => setEmpDept(e.target.value)}
-                      className="w-full rounded-xl border px-3 py-2 text-xs font-semibold cursor-pointer border-slate-200 bg-slate-50/60 text-slate-900 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-white focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30 focus:outline-none"
+                      className="w-full rounded-xl border px-3 py-2 text-xs font-semibold cursor-pointer border-slate-200 bg-slate-50/60 text-slate-900 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-white focus:border-[#59718a] focus:ring-1 focus:ring-[#59718a]/30 focus:outline-none"
                     >
                       {departments.map((d) => (
                         <option key={d} value={d}>
@@ -630,7 +630,7 @@ export default function DataEntryModal({
                     placeholder="e.g. Senior Data Analyst / HR Partner"
                     value={empTitle}
                     onChange={(e) => setEmpTitle(e.target.value)}
-                    className="w-full rounded-xl border px-3.5 py-2 text-xs border-slate-200 bg-slate-50/60 text-slate-900 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-white focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30 focus:outline-none"
+                    className="w-full rounded-xl border px-3.5 py-2 text-xs border-slate-200 bg-slate-50/60 text-slate-900 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-white focus:border-[#59718a] focus:ring-1 focus:ring-[#59718a]/30 focus:outline-none"
                   />
                 </div>
 
@@ -644,7 +644,7 @@ export default function DataEntryModal({
                       required
                       value={empJoined}
                       onChange={(e) => setEmpJoined(e.target.value)}
-                      className="w-full rounded-xl border px-3 py-2 text-xs font-metric font-semibold border-slate-200 bg-slate-50/60 text-slate-900 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-white focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30 focus:outline-none"
+                      className="w-full rounded-xl border px-3 py-2 text-xs font-metric font-semibold border-slate-200 bg-slate-50/60 text-slate-900 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-white focus:border-[#59718a] focus:ring-1 focus:ring-[#59718a]/30 focus:outline-none"
                     />
                   </div>
                   <div>
@@ -654,7 +654,7 @@ export default function DataEntryModal({
                     <select
                       value={empStatus}
                       onChange={(e) => setEmpStatus(e.target.value)}
-                      className="w-full rounded-xl border px-3 py-2 text-xs font-semibold cursor-pointer border-slate-200 bg-slate-50/60 text-slate-900 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-white focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30 focus:outline-none"
+                      className="w-full rounded-xl border px-3 py-2 text-xs font-semibold cursor-pointer border-slate-200 bg-slate-50/60 text-slate-900 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-white focus:border-[#59718a] focus:ring-1 focus:ring-[#59718a]/30 focus:outline-none"
                     >
                       <option value="Active">Active</option>
                       <option value="On Leave">On Leave</option>
@@ -669,9 +669,9 @@ export default function DataEntryModal({
             {/* ================= MODE: EXCEL IMPORT ================= */}
             {mode === "excel" && (
               <div className="space-y-4">
-                <div className="rounded-2xl border border-dashed border-blue-300 bg-blue-50/80 p-4 dark:border-blue-800/80 dark:bg-blue-950/20">
+                <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50/80 p-4 dark:border-slate-800/80 dark:bg-slate-950/20">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600/10 text-blue-600 dark:text-blue-300">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-600/10 text-slate-600 dark:text-slate-300">
                       <Upload className="w-5 h-5" />
                     </div>
                     <div>
@@ -697,7 +697,7 @@ export default function DataEntryModal({
                       setExcelFileName(file ? file.name : "");
                       setError(null);
                     }}
-                    className="block w-full text-xs text-slate-600 file:mr-4 file:rounded-xl file:border-0 file:bg-blue-600 file:px-4 file:py-2 file:text-xs file:font-bold file:text-white file:shadow-sm hover:file:bg-blue-700 dark:text-slate-300 dark:file:bg-blue-500 dark:hover:file:bg-blue-400"
+                    className="block w-full text-xs text-slate-600 file:mr-4 file:rounded-xl file:border-0 file:bg-slate-600 file:px-4 file:py-2 file:text-xs file:font-bold file:text-white file:shadow-sm hover:file:bg-slate-700 dark:text-slate-300 dark:file:bg-slate-500 dark:hover:file:bg-slate-400"
                   />
                   {excelFileName && (
                     <p className="mt-2 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
@@ -728,7 +728,7 @@ export default function DataEntryModal({
             type="submit"
             form="data-entry-form"
             disabled={loading}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 via-blue-700 to-cyan-600 px-5 py-2 text-xs font-bold text-white shadow-md shadow-blue-500/25 hover:from-blue-700 hover:to-cyan-700 active:scale-98 transition-all disabled:opacity-50 cursor-pointer ring-1 ring-white/10"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-slate-600 via-slate-700 to-slate-600 px-5 py-2 text-xs font-bold text-white shadow-md shadow-slate-500/25 active:scale-98 transition-all disabled:opacity-50 cursor-pointer ring-1 ring-white/10"
           >
             {loading ? (
               <>

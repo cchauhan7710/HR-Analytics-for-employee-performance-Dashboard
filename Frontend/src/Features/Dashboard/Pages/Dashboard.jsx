@@ -1,9 +1,7 @@
 import React, { useState, useEffect } from "react";
 import {
   Menu,
-  Search,
   PlusCircle,
-  ChevronRight,
   LayoutDashboard,
   Users,
   UserCheck,
@@ -43,7 +41,12 @@ export default function Dashboard() {
 
   // Premium Theme Switcher: Defaults to "dark" (Obsidian Luxe) with option to switch to "light" (Quartz)
   const [theme, setTheme] = useState(() => {
-    return localStorage.getItem("hr_theme") || "light";
+    const savedTheme = localStorage.getItem("hr_theme");
+    if (!savedTheme) {
+      localStorage.setItem("hr_theme", "light");
+      return "light";
+    }
+    return savedTheme;
   });
 
   const isDark = theme === "dark";
@@ -100,26 +103,22 @@ export default function Dashboard() {
     overview: {
       title: "Overall Dashboard",
       icon: LayoutDashboard,
-      badge: "Enterprise Analytics",
-      description: "Aggregated metrics, demographics, department stats and satisfaction trends",
+      description: "Track employee performance, attendance, and tasks.",
     },
     directory: {
       title: "Employee Directory",
       icon: Users,
-      badge: "Roster Management",
-      description: "Staff listing, multi-field search, department filters and individual shortcuts",
+      description: "Find employees and browse by department.",
     },
     profile: {
       title: "Individual Profile",
       icon: UserCheck,
-      badge: `ID: ${selectedEmployeeId}`,
-      description: `Historical records, date-stamped reviews and performance telemetry for ${selectedEmployeeId}`,
+      description: `Reviews, attendance, and tasks for ${selectedEmployeeId}`,
     },
     reports: {
       title: "Reports & Exports",
       icon: FileBarChart2,
-      badge: "Export Center",
-      description: "Executive summaries, high-resolution printable memos and data export",
+      description: "Prepare employee reports and export records.",
     },
   };
 
@@ -128,7 +127,7 @@ export default function Dashboard() {
 
   return (
     <div
-      className={`min-h-screen transition-colors duration-300 antialiased selection:bg-[#df7c4c] selection:text-white print:min-h-0 print:bg-white print:text-black ${
+      className={`dashboard-theme min-h-screen transition-colors duration-300 antialiased selection:bg-[#e07a47] selection:text-white print:min-h-0 print:bg-white print:text-black ${
         isDark
           ? "dark bg-mesh-dark text-slate-100"
           : "bg-mesh-light text-slate-900"
@@ -156,7 +155,7 @@ export default function Dashboard() {
       >
         {/* ── Top Header Navigation Bar ── */}
         <header
-          className={`sticky top-0 z-30 border-b backdrop-blur-2xl transition-all duration-300 print:hidden ${
+          className={`dashboard-shell-glass sticky top-0 z-30 border-b backdrop-blur-2xl transition-all duration-300 print:hidden ${
             isDark
               ? "border-slate-800/80 bg-slate-950/80 shadow-lg shadow-black/40"
               : "border-slate-200/80 bg-white/85 shadow-xs shadow-slate-900/5"
@@ -193,35 +192,24 @@ export default function Dashboard() {
                 )}
               </button>
 
-              <div
-                className={`flex min-w-0 flex-1 items-center gap-2 rounded-full border px-2.5 py-1.5 ${
-                  isDark
-                    ? "border-slate-800 bg-slate-900/75 text-slate-200"
-                    : "border-slate-200 bg-white/90 text-slate-700 shadow-sm shadow-slate-200/80"
-                }`}
-              >
-                <span className="hidden sm:inline text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 dark:text-slate-500 shrink-0">
-                  HR PULSE
+              <div className="flex min-w-0 items-center gap-3">
+                <span className="dashboard-view-icon hidden sm:grid" aria-hidden="true">
+                  <CurrentIcon className="h-5 w-5" />
                 </span>
-                <ChevronRight className="hidden sm:inline w-3.5 h-3.5 text-slate-500 dark:text-slate-600 shrink-0" />
-                <div className="flex min-w-0 items-center gap-2">
-                  <span className="truncate text-xs sm:text-sm font-bold tracking-tight text-slate-900 dark:text-white">
-                    {currentMeta.title}
-                  </span>
+                <div className="min-w-0">
+                  <h1 className="truncate text-lg font-bold tracking-tight sm:text-2xl">{currentMeta.title}</h1>
+                  <p className="dashboard-view-description hidden sm:block truncate text-xs">{currentMeta.description}</p>
                 </div>
-                <span className="hidden md:inline-flex items-center rounded-full border border-slate-700/80 bg-slate-800/70 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-slate-200">
-                  {currentMeta.badge}
-                </span>
               </div>
             </div>
 
             <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
               <button
                 onClick={() => handleOpenDataEntry("review")}
-                className="flex items-center gap-1.5 rounded-[14px] bg-gradient-to-r from-[#0d2d5f] via-[#1b5a92] to-[#8cb6e0] px-3.5 sm:px-4 py-2 text-xs font-bold text-white shadow-[0_12px_24px_rgba(13,45,95,0.22)] ring-1 ring-white/15 hover:brightness-105 active:scale-95 transition-all cursor-pointer"
+                className="flex items-center gap-1.5 rounded-[14px] dashboard-primary px-3.5 sm:px-4 py-2 text-xs font-bold text-white shadow-[0_12px_24px_rgba(13,45,95,0.22)] ring-1 ring-white/15 hover:brightness-105 active:scale-95 transition-all cursor-pointer"
                 title="Add or update employee performance record"
               >
-                <PlusCircle className="w-3.5 h-3.5 text-[#edf7ff]" />
+                <PlusCircle className="w-3.5 h-3.5 text-[#f2e9d8]" />
                 <span>Quick Entry</span>
               </button>
             </div>

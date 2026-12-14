@@ -3,13 +3,13 @@ import {
   Search,
   UserPlus,
   ArrowUpRight,
-  Star,
+  ClipboardCheck,
   Calendar,
   CheckSquare,
   Building2,
   XCircle,
   Filter,
-  Sparkles,
+  SlidersHorizontal,
   RefreshCw,
   LayoutGrid,
   List,
@@ -23,10 +23,10 @@ import { fetchEmployees } from "../Services/api.service";
 const DEPT_COLORS = {
   Finance: "from-emerald-500 to-teal-600 text-emerald-400 bg-emerald-500/15 border-emerald-500/30",
   HR: "from-pink-500 to-rose-600 text-rose-400 bg-rose-500/15 border-rose-500/30",
-  IT: "from-blue-600 to-indigo-600 text-blue-400 bg-blue-500/15 border-blue-500/30",
+  IT: "from-[#354b60] to-[#59718a] text-slate-400 bg-slate-500/15 border-slate-500/30",
   Marketing: "from-amber-500 to-orange-600 text-amber-400 bg-amber-500/15 border-amber-500/30",
   Operations: "from-teal-500 to-emerald-600 text-teal-400 bg-teal-500/15 border-teal-500/30",
-  Sales: "from-cyan-500 to-blue-600 text-cyan-400 bg-cyan-500/15 border-cyan-500/30",
+  Sales: "from-[#5b3a62] to-[#76567d] text-slate-400 bg-slate-500/15 border-slate-500/30",
 };
 
 export default function EmployeeDirectoryView({
@@ -83,7 +83,7 @@ export default function EmployeeDirectoryView({
               placeholder="Search by ID (EMP001), Title, Department..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full rounded-xl border pl-10 pr-9 py-2.5 text-xs text-slate-900 border-slate-200 bg-slate-50/80 dark:bg-slate-950/80 dark:border-slate-700/80 dark:text-white dark:placeholder:text-slate-500 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none transition-all"
+              className="w-full rounded-xl border pl-10 pr-9 py-2.5 text-xs text-slate-900 border-slate-200 bg-slate-50/80 dark:bg-slate-950/80 dark:border-slate-700/80 dark:text-white dark:placeholder:text-slate-500 focus:border-[#59718a] focus:ring-2 focus:ring-[#59718a]/20 focus:outline-none transition-all"
             />
             {searchTerm && (
               <button
@@ -102,7 +102,7 @@ export default function EmployeeDirectoryView({
               <select
                 value={selectedDept}
                 onChange={(e) => setSelectedDept(e.target.value)}
-                className="rounded-xl border px-3 py-2 text-xs font-semibold cursor-pointer border-slate-200 bg-slate-50/80 text-slate-700 dark:bg-slate-950/80 dark:border-slate-700/80 dark:text-slate-200 focus:border-blue-500 focus:outline-none"
+                className="rounded-xl border px-3 py-2 text-xs font-semibold cursor-pointer border-slate-200 bg-slate-50/80 text-slate-700 dark:bg-slate-950/80 dark:border-slate-700/80 dark:text-slate-200 focus:border-[#59718a] focus:outline-none"
               >
                 <option value="All">All Departments</option>
                 {departments.map((dept) => (
@@ -116,7 +116,7 @@ export default function EmployeeDirectoryView({
             <select
               value={selectedStatus}
               onChange={(e) => setSelectedStatus(e.target.value)}
-              className="rounded-xl border px-3 py-2 text-xs font-semibold cursor-pointer border-slate-200 bg-slate-50/80 text-slate-700 dark:bg-slate-950/80 dark:border-slate-700/80 dark:text-slate-200 focus:border-blue-500 focus:outline-none"
+              className="rounded-xl border px-3 py-2 text-xs font-semibold cursor-pointer border-slate-200 bg-slate-50/80 text-slate-700 dark:bg-slate-950/80 dark:border-slate-700/80 dark:text-slate-200 focus:border-[#59718a] focus:outline-none"
             >
               <option value="All">All Statuses</option>
               <option value="Active">Active</option>
@@ -132,7 +132,7 @@ export default function EmployeeDirectoryView({
                 title="Table View"
                 className={`p-1.5 rounded-lg transition-all cursor-pointer ${
                   viewMode === "table"
-                    ? "bg-white text-blue-600 shadow-xs dark:bg-slate-800 dark:text-blue-400"
+                    ? "bg-white text-slate-600 shadow-xs dark:bg-slate-800 dark:text-slate-400"
                     : "text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
                 }`}
               >
@@ -143,7 +143,7 @@ export default function EmployeeDirectoryView({
                 title="Card Grid View"
                 className={`p-1.5 rounded-lg transition-all cursor-pointer ${
                   viewMode === "grid"
-                    ? "bg-white text-blue-600 shadow-xs dark:bg-slate-800 dark:text-blue-400"
+                    ? "bg-white text-slate-600 shadow-xs dark:bg-slate-800 dark:text-slate-400"
                     : "text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
                 }`}
               >
@@ -154,9 +154,9 @@ export default function EmployeeDirectoryView({
             {/* Add Employee Button */}
             <button
               onClick={() => onOpenDataEntry("employee")}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-600 px-4 py-2 text-xs font-bold text-white shadow-md shadow-blue-600/25 hover:from-blue-700 hover:to-cyan-700 active:scale-95 transition-all whitespace-nowrap cursor-pointer ring-1 ring-white/20"
+              className="inline-flex items-center gap-1.5 rounded-xl dashboard-primary px-4 py-2 text-xs font-bold text-white shadow-md shadow-[#465e77]/25 active:scale-95 transition-all whitespace-nowrap cursor-pointer ring-1 ring-white/20"
             >
-              <UserPlus className="w-3.5 h-3.5 text-blue-100" />
+              <UserPlus className="w-3.5 h-3.5 text-slate-100" />
               <span>Add Employee</span>
             </button>
           </div>
@@ -165,7 +165,7 @@ export default function EmployeeDirectoryView({
         {/* Filter Summary */}
         <div className="mt-4 flex items-center justify-between text-xs border-t pt-3 border-slate-100 text-slate-500 dark:border-slate-800 dark:text-slate-400">
           <span className="flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-blue-500" />
+            <SlidersHorizontal className="w-3.5 h-3.5 text-slate-500" />
             Showing <strong className="text-slate-900 dark:text-white font-metric font-bold">{employees.length}</strong> matching enterprise records
           </span>
           {(searchTerm || selectedDept !== "All" || selectedStatus !== "All") && (
@@ -175,7 +175,7 @@ export default function EmployeeDirectoryView({
                 setSelectedDept("All");
                 setSelectedStatus("All");
               }}
-              className="text-xs font-semibold text-blue-600 dark:text-cyan-400 hover:underline flex items-center gap-1 cursor-pointer"
+              className="text-xs font-semibold text-[#465e77] dark:text-[#b7ccdf] hover:underline flex items-center gap-1 cursor-pointer"
             >
               Reset Filters
             </button>
@@ -186,7 +186,7 @@ export default function EmployeeDirectoryView({
       {/* ── Employees Grid / Table ───────────────────────────── */}
       {loading ? (
         <div className="flex flex-col items-center justify-center min-h-[360px] rounded-2xl border p-8 card-specular card-specular-light dark:card-specular">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-500/10 text-blue-500 border border-blue-500/20 mb-3 animate-spin">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-500/10 text-slate-500 border border-slate-500/20 mb-3 animate-spin">
             <RefreshCw className="h-6 w-6" />
           </div>
           <p className="text-xs font-bold text-slate-900 dark:text-white">Querying Employee Database...</p>
@@ -220,7 +220,7 @@ export default function EmployeeDirectoryView({
                       {emp.employee_id.replace("EMP", "")}
                     </div>
                     <div>
-                      <h4 className="font-extrabold text-slate-900 dark:text-white text-sm group-hover:text-blue-500 transition-colors">
+                      <h4 className="font-extrabold text-slate-900 dark:text-white text-sm group-hover:text-slate-500 transition-colors">
                         {emp.employee_id}
                       </h4>
                       <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1 font-medium">
@@ -268,7 +268,7 @@ export default function EmployeeDirectoryView({
                 <div className="mt-3.5 flex items-center justify-between pt-1 gap-2" onClick={(e) => e.stopPropagation()}>
                   <button
                     onClick={() => onSelectEmployee(emp.employee_id)}
-                    className="flex-1 inline-flex items-center justify-center gap-1 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-600 py-1.5 px-3 text-[11px] font-bold text-white shadow-xs hover:from-blue-700 hover:to-cyan-700 active:scale-95 transition-all cursor-pointer ring-1 ring-white/10"
+                    className="flex-1 inline-flex items-center justify-center gap-1 rounded-xl dashboard-primary py-1.5 px-3 text-[11px] font-bold text-white shadow-xs active:scale-95 transition-all cursor-pointer ring-1 ring-white/10"
                   >
                     <span>View Dossier</span>
                     <ArrowUpRight className="w-3 h-3" />
@@ -278,7 +278,7 @@ export default function EmployeeDirectoryView({
                     <button
                       onClick={() => (onOpenReport ? onOpenReport(emp.employee_id, true) : onSelectEmployee(emp.employee_id))}
                       title="Print Employee Dossier"
-                      className="p-1.5 rounded-lg border border-slate-200 hover:border-blue-400 bg-white hover:bg-blue-50 text-slate-600 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-blue-950/40 dark:hover:text-blue-400 transition-colors cursor-pointer"
+                      className="p-1.5 rounded-lg border border-slate-200 hover:border-slate-400 bg-white hover:bg-slate-50 text-slate-600 hover:text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-950/40 dark:hover:text-slate-400 transition-colors cursor-pointer"
                     >
                       <Printer className="w-3.5 h-3.5" />
                     </button>
@@ -287,12 +287,12 @@ export default function EmployeeDirectoryView({
                       title="Add Review"
                       className="p-1.5 rounded-lg border border-slate-200 hover:border-amber-400 bg-white hover:bg-amber-50 text-slate-600 hover:text-amber-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-amber-950/40 dark:hover:text-amber-400 transition-colors cursor-pointer"
                     >
-                      <Star className="w-3.5 h-3.5" />
+                      <ClipboardCheck className="w-3.5 h-3.5" />
                     </button>
                     <button
                       onClick={() => onOpenDataEntry("task", emp.employee_id)}
                       title="Assign Task"
-                      className="p-1.5 rounded-lg border border-slate-200 hover:border-cyan-400 bg-white hover:bg-cyan-50 text-slate-600 hover:text-cyan-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-cyan-950/40 dark:hover:text-cyan-400 transition-colors cursor-pointer"
+                      className="p-1.5 rounded-lg border border-slate-200 hover:border-slate-400 bg-white hover:bg-slate-50 text-slate-600 hover:text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-950/40 dark:hover:text-slate-400 transition-colors cursor-pointer"
                     >
                       <CheckSquare className="w-3.5 h-3.5" />
                     </button>
@@ -323,7 +323,7 @@ export default function EmployeeDirectoryView({
                   return (
                     <tr
                       key={emp.employee_id}
-                      className="hover:bg-blue-500/5 dark:hover:bg-blue-500/10 transition-colors group cursor-pointer"
+                      className="hover:bg-slate-500/5 dark:hover:bg-slate-500/10 transition-colors group cursor-pointer"
                       onClick={() => onSelectEmployee(emp.employee_id)}
                     >
                       <td className="px-5 py-3.5 font-bold text-slate-900 dark:text-white">
@@ -332,7 +332,7 @@ export default function EmployeeDirectoryView({
                             {emp.employee_id.replace("EMP", "")}
                           </div>
                           <div>
-                            <span className="font-metric font-bold text-blue-600 dark:text-cyan-400 group-hover:underline">
+                            <span className="font-metric font-bold text-[#465e77] dark:text-[#b7ccdf] group-hover:underline">
                               {emp.employee_id}
                             </span>
                             <span className="block text-[10px] text-slate-400 dark:text-slate-500 font-normal">
@@ -373,7 +373,7 @@ export default function EmployeeDirectoryView({
                         <div className="flex items-center justify-end gap-1.5">
                           <button
                             onClick={() => onSelectEmployee(emp.employee_id)}
-                            className="inline-flex items-center gap-1 rounded-lg bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-600 px-3 py-1.5 text-xs font-bold text-white shadow-xs hover:from-blue-700 hover:to-cyan-700 active:scale-95 transition-all cursor-pointer ring-1 ring-white/10"
+                            className="inline-flex items-center gap-1 rounded-lg dashboard-primary px-3 py-1.5 text-xs font-bold text-white shadow-xs active:scale-95 transition-all cursor-pointer ring-1 ring-white/10"
                           >
                             <span>Inspect</span>
                             <ArrowUpRight className="w-3 h-3" />
@@ -381,7 +381,7 @@ export default function EmployeeDirectoryView({
                           <button
                             onClick={() => (onOpenReport ? onOpenReport(emp.employee_id, true) : onSelectEmployee(emp.employee_id))}
                             title="Print Employee Dossier"
-                            className="rounded-lg border p-1.5 transition-colors cursor-pointer border-slate-200 bg-white text-slate-600 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-blue-950/40 dark:hover:text-blue-400"
+                            className="rounded-lg border p-1.5 transition-colors cursor-pointer border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-700 hover:border-slate-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-950/40 dark:hover:text-slate-400"
                           >
                             <Printer className="w-3.5 h-3.5" />
                           </button>
@@ -390,7 +390,7 @@ export default function EmployeeDirectoryView({
                             title="Add Appraisal Review"
                             className="rounded-lg border p-1.5 transition-colors cursor-pointer border-slate-200 bg-white text-slate-600 hover:bg-amber-50 hover:text-amber-700 hover:border-amber-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-amber-950/40 dark:hover:text-amber-400"
                           >
-                            <Star className="w-3.5 h-3.5" />
+                            <ClipboardCheck className="w-3.5 h-3.5" />
                           </button>
                           <button
                             onClick={() => onOpenDataEntry("attendance", emp.employee_id)}
@@ -402,7 +402,7 @@ export default function EmployeeDirectoryView({
                           <button
                             onClick={() => onOpenDataEntry("task", emp.employee_id)}
                             title="Assign Task"
-                            className="rounded-lg border p-1.5 transition-colors cursor-pointer border-slate-200 bg-white text-slate-600 hover:bg-sky-50 hover:text-sky-700 hover:border-sky-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-cyan-950/40 dark:hover:text-cyan-400"
+                            className="rounded-lg border p-1.5 transition-colors cursor-pointer border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-700 hover:border-slate-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-950/40 dark:hover:text-slate-400"
                           >
                             <CheckSquare className="w-3.5 h-3.5" />
                           </button>

@@ -53,7 +53,7 @@ const YearsArea = () => {
             domain={[0, 65]}
           />
           <Tooltip
-            cursor={{ stroke: "#0d2d5f", strokeDasharray: "4 4" }}
+            cursor={{ stroke: "#2f6f6d", strokeDasharray: "4 4" }}
             contentStyle={{
               background: "rgba(15,23,42,0.96)",
               border: "1px solid rgba(148,163,184,0.28)",

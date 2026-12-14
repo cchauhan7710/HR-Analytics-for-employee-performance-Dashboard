@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { BookOpen, ChevronDown, ChevronUp, Scale, Sparkles } from "lucide-react";
+import { BookOpen, ChevronDown, ChevronUp, Scale, Calculator } from "lucide-react";
 
 export default function MetricDefinitions({ isDark = true }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -10,7 +10,7 @@ export default function MetricDefinitions({ isDark = true }) {
       unit: "1.0 - 5.0 scale",
       formula: "Appraisal Score recorded on half-yearly review",
       note: "Standard corporate performance grade (1 = Needs Improvement, 3 = Meets Expectations, 5 = Exceptional).",
-      accent: "border-[#dbeaf7]/80 bg-[#edf7ff]/80 text-[#0d2d5f] dark:border-[#6e90bb]/80 dark:bg-[#2b1c25]/80 dark:text-[#dfeef7]",
+      accent: "border-[#dbeaf7]/80 bg-[#f2e9d8]/80 text-[#2f6f6d] dark:border-[#6e90bb]/80 dark:bg-[#2b1c25]/80 dark:text-[#f2e9d8]",
     },
     {
       name: "Goals Completed",
@@ -57,28 +57,28 @@ export default function MetricDefinitions({ isDark = true }) {
   ];
 
   return (
-    <div className="mb-6 overflow-hidden rounded-2xl border border-[#2a466d] bg-[#0d1f35] shadow-[inset_0_1px_0_rgba(255,255,255,0.04),0_14px_32px_rgba(5,16,28,0.28)]">
+    <div className="mb-6 overflow-hidden rounded-2xl border border-[#52665f] dashboard-chart-glass">
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-white/[0.02] cursor-pointer sm:px-5"
       >
         <div className="flex min-w-0 items-center gap-3">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#4d6d97] bg-[#17375d] text-white shadow-inner shadow-white/5">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-100 text-slate-700 dark:border-[#4d6d97] dark:bg-[#364e49] dark:text-white shadow-inner shadow-white/5">
             <BookOpen className="w-4 h-4" />
           </div>
 
           <div className="min-w-0 flex items-center gap-2">
-            <span className="truncate text-sm font-bold tracking-tight text-white sm:text-[15px]">
+            <span className="truncate text-sm font-bold tracking-tight text-slate-900 dark:text-white sm:text-[15px]">
               Metric Definitions & Interpretation Guidelines
             </span>
-            <span className="hidden sm:inline-flex items-center gap-1 rounded-full border border-[#3f5b7e] bg-[#122b47] px-2 py-0.5 text-[10px] font-bold text-slate-200">
-              <Sparkles className="w-2.5 h-2.5 text-[#8fd6ff]" />
+            <span className="hidden sm:inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-100 dark:border-[#3f5b7e] dark:bg-[#122b47] px-2 py-0.5 text-[10px] font-bold text-slate-700 dark:text-slate-200">
+              <Calculator className="w-2.5 h-2.5 text-slate-500 dark:text-[#8fd6ff]" />
               KPI Formulas
             </span>
           </div>
         </div>
 
-        <span className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-[#3e5878] bg-[#13314b] px-3 py-1.5 text-[11px] font-bold text-white shadow-sm">
+        <span className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-slate-200 bg-slate-100 dark:border-[#3e5878] dark:bg-[#13314b] px-3 py-1.5 text-[11px] font-bold text-slate-700 dark:text-white shadow-sm">
           {isOpen ? (
             <>
               <span>Hide Details</span>

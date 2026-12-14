@@ -16,18 +16,18 @@ import {
 import {
   Calendar,
   Target,
-  Clock,
+  Timer,
   CheckSquare,
   Printer,
   TrendingUp,
   PlusCircle,
-  Star,
+  ClipboardCheck,
   Building2,
   AlertTriangle,
   CheckCircle2,
   RefreshCw,
   AlertCircle,
-  CalendarCheck,
+  CalendarRange,
 } from "lucide-react";
 import {
   fetchEmployeeById,
@@ -119,8 +119,8 @@ export default function IndividualProfileView({
   if (loading && !profileData) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[460px] rounded-3xl border p-8 bg-white/80 border-slate-200/90 dark:bg-slate-900/60 dark:border-slate-800 shadow-xl">
-        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 border border-blue-100 dark:bg-blue-500/10 dark:border-blue-500/20 shadow-xs mb-3">
-          <RefreshCw className="h-6 w-6 text-blue-600 animate-spin" />
+        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-50 border border-slate-100 dark:bg-slate-500/10 dark:border-slate-500/20 shadow-xs mb-3">
+          <RefreshCw className="h-6 w-6 text-slate-600 animate-spin" />
         </div>
         <p className="text-sm font-bold text-slate-900 dark:text-white">Loading {employeeId} Profile...</p>
         <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Fetching appraisal ratings and operational history</p>
@@ -180,7 +180,7 @@ export default function IndividualProfileView({
       <div className="rounded-2xl p-5 sm:p-6 border transition-all card-specular card-specular-light dark:card-specular">
         <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-6">
           <div className="flex items-center gap-4">
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-cyan-500 text-white font-extrabold text-xl shadow-lg shadow-blue-600/30 ring-2 ring-white/20">
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl dashboard-primary text-white font-extrabold text-xl shadow-lg shadow-[#465e77]/30 ring-2 ring-white/20">
               {employee.employee_id ? employee.employee_id.replace("EMP", "") : "EP"}
             </div>
             <div>
@@ -202,8 +202,8 @@ export default function IndividualProfileView({
                   />
                   {employee.employment_status}
                 </span>
-                <span className="inline-flex items-center gap-1 rounded-lg px-2.5 py-0.5 text-xs font-bold border bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800/80">
-                  <Building2 className="w-3.5 h-3.5 text-blue-500" />
+                <span className="inline-flex items-center gap-1 rounded-lg px-2.5 py-0.5 text-xs font-bold border bg-slate-50 text-slate-700 border-slate-200 dark:bg-slate-950/60 dark:text-slate-300 dark:border-slate-800/80">
+                  <Building2 className="w-3.5 h-3.5 text-slate-500" />
                   {employee.department}
                 </span>
               </div>
@@ -234,7 +234,7 @@ export default function IndividualProfileView({
                   setEmployeeId(e.target.value);
                   if (onSelectEmployee) onSelectEmployee(e.target.value);
                 }}
-                className="w-full sm:w-auto rounded-xl border px-3.5 py-2 text-xs font-bold cursor-pointer border-slate-200 bg-slate-50/80 text-slate-800 dark:bg-slate-950/80 dark:border-slate-700 dark:text-slate-200 focus:border-blue-500 focus:outline-none"
+                className="w-full sm:w-auto rounded-xl border px-3.5 py-2 text-xs font-bold cursor-pointer border-slate-200 bg-slate-50/80 text-slate-800 dark:bg-slate-950/80 dark:border-slate-700 dark:text-slate-200 focus:border-[#59718a] focus:outline-none"
               >
                 {allEmployees.map((e) => (
                   <option key={e.employee_id} value={e.employee_id}>
@@ -247,14 +247,14 @@ export default function IndividualProfileView({
             <button
               onClick={() => onOpenReport(employee.employee_id, true)}
               title="Print complete official employee performance dossier"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-600 px-3.5 py-2 text-xs font-bold text-white shadow-md shadow-blue-600/25 hover:from-blue-700 hover:to-cyan-700 active:scale-95 transition-all cursor-pointer ring-1 ring-white/20"
+              className="inline-flex items-center gap-1.5 rounded-xl dashboard-primary px-3.5 py-2 text-xs font-bold text-white shadow-md shadow-[#465e77]/25 active:scale-95 transition-all cursor-pointer ring-1 ring-white/20"
             >
-              <Printer className="w-3.5 h-3.5 text-blue-100" />
+              <Printer className="w-3.5 h-3.5 text-slate-100" />
               <span>Print Dossier</span>
             </button>
             <button
               onClick={() => onOpenDataEntry("review", employee.employee_id)}
-              className="inline-flex items-center gap-1 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-600 px-3.5 py-2 text-xs font-bold text-white shadow-md shadow-blue-600/20 hover:from-blue-700 hover:to-cyan-700 active:scale-95 transition-all cursor-pointer ring-1 ring-white/10"
+              className="inline-flex items-center gap-1 rounded-xl dashboard-primary px-3.5 py-2 text-xs font-bold text-white shadow-md shadow-[#465e77]/20 active:scale-95 transition-all cursor-pointer ring-1 ring-white/10"
             >
               <PlusCircle className="w-3.5 h-3.5" />
               <span>Review</span>
@@ -268,9 +268,9 @@ export default function IndividualProfileView({
             </button>
             <button
               onClick={() => onOpenDataEntry("task", employee.employee_id)}
-              className="inline-flex items-center gap-1 rounded-xl border px-3.5 py-2 text-xs font-bold active:scale-95 transition-all cursor-pointer border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 hover:border-cyan-500/40"
+              className="inline-flex items-center gap-1 rounded-xl border px-3.5 py-2 text-xs font-bold active:scale-95 transition-all cursor-pointer border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 hover:border-slate-500/40"
             >
-              <CheckSquare className="w-3.5 h-3.5 text-cyan-500" />
+              <CheckSquare className="w-3.5 h-3.5 text-slate-500" />
               <span>Task</span>
             </button>
           </div>
@@ -283,7 +283,7 @@ export default function IndividualProfileView({
               <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Avg Rating
               </span>
-              <Star className="w-4 h-4 fill-amber-400/20" />
+              <ClipboardCheck className="w-4 h-4" />
             </div>
             <div className="flex items-baseline gap-1 mt-1">
               <span className="text-2xl font-black font-metric text-slate-900 dark:text-white">
@@ -303,8 +303,8 @@ export default function IndividualProfileView({
             </span>
           </div>
 
-          <div className="rounded-xl p-4 border transition-all bg-sky-50/50 border-sky-200/80 dark:bg-cyan-950/30 dark:border-cyan-900/60 dark:hover:border-cyan-600/50">
-            <div className="flex items-center justify-between text-cyan-500 dark:text-cyan-400 mb-1">
+          <div className="rounded-xl p-4 border transition-all bg-slate-50/50 border-slate-200/80 dark:bg-slate-950/30 dark:border-slate-900/60 dark:hover:border-slate-600/50">
+            <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-1">
               <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Avg Goals Done
               </span>
@@ -316,9 +316,9 @@ export default function IndividualProfileView({
               </span>
             </div>
             {/* Capacity bar */}
-            <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-cyan-200/50 dark:bg-cyan-950">
+            <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-slate-200/50 dark:bg-slate-950">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-cyan-400 to-blue-500"
+                className="h-full rounded-full bg-gradient-to-r from-slate-400 to-slate-500"
                 style={{ width: `${stats.avg_goals_completed || 0}%` }}
               />
             </div>
@@ -332,7 +332,7 @@ export default function IndividualProfileView({
               <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Avg Attendance
               </span>
-              <CalendarCheck className="w-4 h-4" />
+              <CalendarRange className="w-4 h-4" />
             </div>
             <div className="flex items-baseline gap-1 mt-1">
               <span className="text-2xl font-black font-metric text-slate-900 dark:text-white">
@@ -356,7 +356,7 @@ export default function IndividualProfileView({
               <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 On-Time Tasks
               </span>
-              <Clock className="w-4 h-4" />
+              <Timer className="w-4 h-4" />
             </div>
             <div className="flex items-baseline gap-1 mt-1">
               <span className="text-2xl font-black font-metric text-slate-900 dark:text-white">
@@ -366,7 +366,7 @@ export default function IndividualProfileView({
             {/* Capacity bar */}
             <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-teal-200/50 dark:bg-teal-950">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-teal-400 to-cyan-600"
+                className="h-full rounded-full bg-gradient-to-r from-teal-400 to-slate-600"
                 style={{ width: `${stats.on_time_completion_rate || 0}%` }}
               />
             </div>
@@ -382,7 +382,7 @@ export default function IndividualProfileView({
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-4">
           <div>
             <div className="flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-blue-600 dark:text-cyan-400" />
+              <TrendingUp className="w-4 h-4 text-[#465e77] dark:text-[#b7ccdf]" />
               <h3 className="text-base font-bold tracking-tight text-slate-900 dark:text-white">
                 Performance Measure Trajectory
               </h3>
@@ -401,7 +401,7 @@ export default function IndividualProfileView({
               id="measure-select"
               value={selectedMetric}
               onChange={(e) => setSelectedMetric(e.target.value)}
-              className="w-full sm:w-auto rounded-xl border px-3.5 py-2 text-xs font-bold shadow-2xs cursor-pointer border-slate-200 bg-slate-50/80 text-slate-800 dark:border-slate-700/80 dark:bg-slate-950/90 dark:text-slate-200 focus:border-blue-500 focus:outline-none"
+              className="w-full sm:w-auto rounded-xl border px-3.5 py-2 text-xs font-bold shadow-2xs cursor-pointer border-slate-200 bg-slate-50/80 text-slate-800 dark:border-slate-700/80 dark:bg-slate-950/90 dark:text-slate-200 focus:border-[#59718a] focus:outline-none"
             >
               <option value="rating">Appraisal Rating (1.0 to 5.0 scale)</option>
               <option value="goals">Goals Completed (% of Key Results)</option>
@@ -420,8 +420,8 @@ export default function IndividualProfileView({
                 <XAxis dataKey="period" tick={{ fontSize: 11, fill: axisColor }} />
                 <YAxis
                   domain={[1, 5]}
-                  tick={{ fontSize: 11, fill: isDark ? "#60a5fa" : "#2563eb" }}
-                  label={{ value: "Rating (/5)", angle: -90, position: "insideLeft", fontSize: 10, fill: isDark ? "#60a5fa" : "#2563eb" }}
+                  tick={{ fontSize: 11, fill: isDark ? "#a8bfd3" : "#59718a" }}
+                  label={{ value: "Rating (/5)", angle: -90, position: "insideLeft", fontSize: 10, fill: isDark ? "#a8bfd3" : "#59718a" }}
                 />
                 <Tooltip
                   content={({ active, payload, label }) => {
@@ -435,7 +435,7 @@ export default function IndividualProfileView({
                               : "border-slate-200 bg-white/95 text-slate-800 shadow-slate-300/60"
                           }`}
                         >
-                          <p className="font-bold text-blue-600 dark:text-cyan-400">{label} ({item.date})</p>
+                          <p className="font-bold text-[#465e77] dark:text-[#b7ccdf]">{label} ({item.date})</p>
                           <p className="mt-1 text-sm font-black font-metric text-amber-500">Rating: {item.rating} / 5.0</p>
                           <p className={`mt-1 italic text-[11px] ${isDark ? "text-slate-300" : "text-slate-600"}`}>"{item.summary}"</p>
                         </div>
@@ -449,9 +449,9 @@ export default function IndividualProfileView({
                   type="monotone"
                   dataKey="rating"
                   name="Appraisal Rating (/ 5.0)"
-                  stroke={isDark ? "#60a5fa" : "#2563eb"}
+                  stroke={isDark ? "#a8bfd3" : "#59718a"}
                   strokeWidth={3.5}
-                  dot={{ r: 6, fill: "#2563eb", stroke: "#fff", strokeWidth: 2 }}
+                  dot={{ r: 6, fill: "#59718a", stroke: "#fff", strokeWidth: 2 }}
                   activeDot={{ r: 8 }}
                 />
               </LineChart>
@@ -465,8 +465,8 @@ export default function IndividualProfileView({
                 <XAxis dataKey="period" tick={{ fontSize: 11, fill: axisColor }} />
                 <YAxis
                   domain={[0, 100]}
-                  tick={{ fontSize: 11, fill: "#06b6d4" }}
-                  label={{ value: "Goals Completed (%)", angle: -90, position: "insideLeft", fontSize: 10, fill: "#06b6d4" }}
+                  tick={{ fontSize: 11, fill: "#2f6f6d" }}
+                  label={{ value: "Goals Completed (%)", angle: -90, position: "insideLeft", fontSize: 10, fill: "#2f6f6d" }}
                 />
                 <Tooltip
                   contentStyle={{
@@ -482,7 +482,7 @@ export default function IndividualProfileView({
                 <Bar
                   dataKey="goals"
                   name="Goals Completed (%)"
-                  fill="#06b6d4"
+                  fill="#2f6f6d"
                   radius={[6, 6, 0, 0]}
                 />
               </BarChart>
@@ -543,8 +543,8 @@ export default function IndividualProfileView({
                 <XAxis dataKey="name" tick={{ fontSize: 10, fill: axisColor }} />
                 <YAxis
                   domain={[0, "auto"]}
-                  tick={{ fontSize: 11, fill: isDark ? "#38bdf8" : "#0284c7" }}
-                  label={{ value: "Turnaround (Days)", angle: -90, position: "insideLeft", fontSize: 10, fill: isDark ? "#38bdf8" : "#0284c7" }}
+                  tick={{ fontSize: 11, fill: isDark ? "#8fa68f" : "#2f6f6d" }}
+                  label={{ value: "Turnaround (Days)", angle: -90, position: "insideLeft", fontSize: 10, fill: isDark ? "#8fa68f" : "#2f6f6d" }}
                 />
                 <Tooltip
                   content={({ active, payload }) => {
@@ -558,8 +558,8 @@ export default function IndividualProfileView({
                               : "border-slate-200 bg-white/95 text-slate-800 shadow-slate-300/60"
                           }`}
                         >
-                          <p className="font-bold text-blue-600 dark:text-cyan-400">{item.taskId}</p>
-                          <p className="mt-1">Turnaround: <strong className="font-metric text-blue-700 dark:text-cyan-300">{item.durationDays} days</strong></p>
+                          <p className="font-bold text-[#465e77] dark:text-[#b7ccdf]">{item.taskId}</p>
+                          <p className="mt-1">Turnaround: <strong className="font-metric text-[#465e77] dark:text-[#b7ccdf]">{item.durationDays} days</strong></p>
                           <p className={isDark ? "text-slate-300" : "text-slate-600"}>Status: {item.status}</p>
                           <p className={isDark ? "text-slate-300" : "text-slate-600"}>Priority: {item.priority}</p>
                           <p className="mt-1 font-semibold text-emerald-600 dark:text-emerald-400">
@@ -575,7 +575,7 @@ export default function IndividualProfileView({
                 <Bar
                   dataKey="durationDays"
                   name="Task Completion Turnaround (Calendar Days)"
-                  fill="#0284c7"
+                  fill="#2f6f6d"
                   radius={[6, 6, 0, 0]}
                 />
               </BarChart>
@@ -591,7 +591,7 @@ export default function IndividualProfileView({
             {selectedMetric === "attendance" && "Monthly attendance percentage = (present days / working days) * 100."}
             {selectedMetric === "tasks" && "Completion duration = completed date minus assigned date in days for closed tasks."}
           </span>
-          <span className="font-semibold text-blue-600 dark:text-cyan-400">
+          <span className="font-semibold text-[#465e77] dark:text-[#b7ccdf]">
             Source: MySQL hr_analytics
           </span>
         </div>
@@ -602,7 +602,7 @@ export default function IndividualProfileView({
         {/* Sub-tab navigation */}
         <div className="flex border-b px-4 sm:px-6 pt-3 gap-2 overflow-x-auto border-slate-200/90 bg-slate-50/80 dark:border-slate-800/80 dark:bg-slate-950/70">
           {[
-            { id: "reviews", label: "Performance Reviews", count: reviews.length, icon: Star },
+            { id: "reviews", label: "Performance Reviews", count: reviews.length, icon: ClipboardCheck },
             { id: "attendance", label: "Monthly Attendance", count: attendance.length, icon: Calendar },
             { id: "tasks", label: "Tasks & Assignments", count: tasks.length, icon: CheckSquare },
           ].map((tab) => {
@@ -614,15 +614,15 @@ export default function IndividualProfileView({
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 pb-3 px-3 text-xs font-bold transition-all border-b-2 whitespace-nowrap cursor-pointer ${
                   isActive
-                    ? "border-blue-600 text-blue-600 dark:border-cyan-400 dark:text-cyan-400 bg-white/80 dark:bg-slate-900/60 rounded-t-lg"
+                    ? "border-slate-600 text-slate-600 dark:border-slate-400 dark:text-slate-400 bg-white/80 dark:bg-slate-900/60 rounded-t-lg"
                     : "border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
                 }`}
               >
-                <Icon className={`w-3.5 h-3.5 ${isActive ? "text-blue-600 dark:text-cyan-400" : "text-slate-400"}`} />
+                <Icon className={`w-3.5 h-3.5 ${isActive ? "text-[#465e77] dark:text-[#b7ccdf]" : "text-slate-400"}`} />
                 <span>{tab.label}</span>
                 <span className={`rounded-full px-2 py-0.5 text-[10px] font-metric ${
                   isActive
-                    ? "bg-blue-100 text-blue-800 dark:bg-blue-950/80 dark:text-blue-300"
+                    ? "bg-slate-100 text-slate-800 dark:bg-slate-950/80 dark:text-slate-300"
                     : "bg-slate-200/70 text-slate-600 dark:bg-slate-800 dark:text-slate-400"
                 }`}>
                   {tab.count}
@@ -647,16 +647,16 @@ export default function IndividualProfileView({
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60">
                 {reviews.map((r) => (
-                  <tr key={r.review_id} className="hover:bg-blue-50/50 dark:hover:bg-blue-950/20 transition-colors">
+                  <tr key={r.review_id} className="hover:bg-slate-50/50 dark:hover:bg-slate-950/20 transition-colors">
                     <td className="px-5 py-3.5 font-bold font-metric text-slate-900 dark:text-white">{r.review_period}</td>
                     <td className="px-5 py-3.5 font-metric text-slate-600 dark:text-slate-400">{r.review_date}</td>
                     <td className="px-5 py-3.5">
                       <span className="inline-flex items-center gap-1 font-bold px-2.5 py-1 rounded-lg font-metric bg-amber-50 text-amber-800 border border-amber-200/80 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800/80">
-                        <Star className="w-3 h-3 fill-amber-400 text-amber-500" />
+                        <ClipboardCheck className="w-3 h-3" />
                         {parseFloat(r.rating_out_of_5).toFixed(1)}
                       </span>
                     </td>
-                    <td className="px-5 py-3.5 font-bold font-metric text-cyan-600 dark:text-cyan-400">
+                    <td className="px-5 py-3.5 font-bold font-metric text-slate-600 dark:text-slate-400">
                       {parseFloat(r.goals_completed_percent).toFixed(0)}%
                     </td>
                     <td className="px-5 py-3.5 text-slate-700 dark:text-slate-300 max-w-md">{r.review_summary}</td>
@@ -684,7 +684,7 @@ export default function IndividualProfileView({
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60 font-metric">
                 {attendance.map((a) => (
-                  <tr key={a.attendance_id} className="hover:bg-blue-50/50 dark:hover:bg-blue-950/20 transition-colors">
+                  <tr key={a.attendance_id} className="hover:bg-slate-50/50 dark:hover:bg-slate-950/20 transition-colors">
                     <td className="px-5 py-3.5 font-bold text-slate-900 dark:text-white">{a.month}</td>
                     <td className="px-5 py-3.5 text-slate-700 dark:text-slate-400">{a.working_days}</td>
                     <td className="px-5 py-3.5 font-semibold text-emerald-600 dark:text-emerald-400">{a.present_days}</td>
@@ -721,7 +721,7 @@ export default function IndividualProfileView({
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60 font-metric">
                 {tasks.map((t) => (
-                  <tr key={t.task_id} className="hover:bg-blue-50/50 dark:hover:bg-blue-950/20 transition-colors">
+                  <tr key={t.task_id} className="hover:bg-slate-50/50 dark:hover:bg-slate-950/20 transition-colors">
                     <td className="px-5 py-3.5 font-bold text-slate-900 dark:text-white">{t.task_id}</td>
                     <td className="px-5 py-3.5 text-slate-600 dark:text-slate-400">{t.assigned_date}</td>
                     <td className="px-5 py-3.5 text-slate-600 dark:text-slate-400">{t.due_date}</td>
@@ -754,7 +754,7 @@ export default function IndividualProfileView({
                           t.status === "Completed"
                             ? "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/80"
                             : t.status === "In Progress"
-                            ? "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800/80"
+                            ? "bg-slate-50 text-slate-700 border-slate-200 dark:bg-slate-950/60 dark:text-slate-300 dark:border-slate-800/80"
                             : "bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700"
                         }`}
                       >

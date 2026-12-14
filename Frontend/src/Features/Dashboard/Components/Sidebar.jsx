@@ -1,4 +1,5 @@
 import React from "react";
+import { ContactRound, Files, LayoutDashboard, UsersRound } from "lucide-react";
 import { useAuth } from "../../Auth/Hook/useAuth";
 
 export default function Sidebar({
@@ -21,10 +22,10 @@ export default function Sidebar({
     : "HR";
 
   const navigationItems = [
-    { id: "overview", label: "Overall Dashboard" },
-    { id: "directory", label: "Employee Directory" },
-    { id: "profile", label: "Individual Profile" },
-    { id: "reports", label: "Reports & Exports" },
+    { id: "overview", label: "Overall Dashboard", icon: LayoutDashboard },
+    { id: "directory", label: "Employee Directory", icon: UsersRound },
+    { id: "profile", label: "Individual Profile", icon: ContactRound },
+    { id: "reports", label: "Reports & Exports", icon: Files },
   ];
 
   const handleNavClick = (viewId) => {
@@ -43,10 +44,10 @@ export default function Sidebar({
           <div className="h-14 flex items-center justify-center px-2 mb-2 overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
             <button
               onClick={() => setIsCollapsed(false)}
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[18px] bg-gradient-to-br from-[#0d2d5f] via-[#1d5da8] to-[#5ed0d4] shadow-[0_12px_28px_rgba(13,45,95,0.28)] ring-1 ring-white/15 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.02] active:scale-95 cursor-pointer transform-gpu"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[18px] bg-gradient-to-br from-[#354b60] to-[#59718a] shadow-[0_12px_28px_rgba(13,45,95,0.28)] ring-1 ring-white/15 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.02] active:scale-95 cursor-pointer transform-gpu"
               title="Expand navigation sidebar"
             >
-              <img src="/image.png" alt="HR Pulse" className="h-8 w-8 object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.25)]" />
+              <img src="/premium-logo.png" alt="HR Pulse" className="h-8 w-8 object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.25)]" />
             </button>
           </div>
         ) : (
@@ -56,14 +57,14 @@ export default function Sidebar({
               className="flex items-center gap-2.5 cursor-pointer min-w-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
               title="HR Pulse Analytics"
             >
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[18px] bg-gradient-to-br from-[#0d2d5f] via-[#1d5da8] to-[#5ed0d4] shadow-[0_14px_30px_rgba(13,45,95,0.22)] ring-1 ring-white/15">
-                <img src="/image.png" alt="HR Pulse Logo" className="h-7 w-7 object-contain drop-shadow-[0_8px_18px_rgba(0,0,0,0.25)]" />
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[18px] bg-gradient-to-br from-[#354b60] to-[#59718a] shadow-[0_14px_30px_rgba(13,45,95,0.22)] ring-1 ring-white/15">
+                <img src="/premium-logo.png" alt="HR Pulse Logo" className="h-7 w-7 object-contain drop-shadow-[0_8px_18px_rgba(0,0,0,0.25)]" />
               </div>
 
               <div className="min-w-0 overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] opacity-100 translate-x-0">
                 <div className="text-sm font-bold tracking-tight whitespace-nowrap">HR Pulse</div>
                 <div className="mt-0.5 text-[9px] text-slate-500 dark:text-slate-400 whitespace-nowrap">
-                  MySQL v2.4
+                  Workforce analytics
                 </div>
               </div>
             </div>
@@ -98,7 +99,7 @@ export default function Sidebar({
           <div className="flex justify-center px-2 py-1 overflow-hidden transition-[width,opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
             <button
               onClick={() => onOpenDataEntry("review")}
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-r from-[#0d2d5f] via-[#1b5a92] to-[#8cb6e0] text-white shadow-md shadow-[#0d2d5f]/25 ring-1 ring-white/20 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.02] active:scale-95 cursor-pointer transform-gpu"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl dashboard-primary text-white shadow-md shadow-[#465e77]/25 ring-1 ring-white/20 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.02] active:scale-95 cursor-pointer transform-gpu"
               title="Quick Data Entry"
             >
               +
@@ -108,7 +109,7 @@ export default function Sidebar({
           <div className="px-3 py-1 overflow-hidden transition-[width,opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] opacity-100 translate-x-0">
             <button
               onClick={() => onOpenDataEntry("review")}
-              className="w-full flex items-center justify-center h-11 px-3.5 rounded-xl bg-gradient-to-r from-[#0d2d5f] via-[#1b5a92] to-[#8cb6e0] text-white text-xs font-bold shadow-md shadow-[#0d2d5f]/20 ring-1 ring-white/15 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:brightness-105 cursor-pointer transform-gpu"
+              className="w-full flex items-center justify-center h-11 px-3.5 rounded-xl dashboard-primary text-white text-xs font-bold shadow-md shadow-[#465e77]/20 ring-1 ring-white/15 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:brightness-105 cursor-pointer transform-gpu"
               title="Add or update employee performance record"
             >
               <span className="truncate transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">Quick Data Entry</span>
@@ -127,6 +128,7 @@ export default function Sidebar({
           <nav className="flex w-full flex-col gap-2" aria-label="Main Navigation">
             {navigationItems.map((item) => {
               const isActive = activeView === item.id;
+              const Icon = item.icon;
 
               if (isCollapsed) {
                 return (
@@ -134,15 +136,17 @@ export default function Sidebar({
                     <button
                       onClick={() => handleNavClick(item.id)}
                       title={item.label}
+                      aria-label={item.label}
+                      aria-current={isActive ? "page" : undefined}
                       className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[9px] font-semibold tracking-wide transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer transform-gpu ${
                         isActive
-                          ? "bg-gradient-to-r from-[#0d2d5f] to-[#7da0ca] text-white shadow-md shadow-[#0d2d5f]/20"
+                          ? "bg-gradient-to-r from-[#354b60] to-[#59718a] text-white shadow-md shadow-[#465e77]/20"
                           : isDark
                           ? "text-slate-400 hover:text-white hover:bg-slate-800/70"
                           : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/80"
                       }`}
                     >
-                      {item.label.slice(0, 2).toUpperCase()}
+                      <Icon className="h-4 w-4" aria-hidden="true" />
                     </button>
                   </div>
                 );
@@ -152,16 +156,18 @@ export default function Sidebar({
                 <button
                   key={item.id}
                   onClick={() => handleNavClick(item.id)}
-                  className={`group relative flex w-full items-center rounded-xl px-4 py-3.5 text-left transition-[background-color,color,transform,box-shadow] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer transform-gpu ${
+                  aria-current={isActive ? "page" : undefined}
+                  className={`group relative flex w-full items-center gap-2.5 rounded-xl px-4 py-3.5 text-left transition-[background-color,color,transform,box-shadow] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer transform-gpu ${
                     isActive
                       ? isDark
-                        ? "bg-[#1b5a92]/15 text-white ring-1 ring-[#7da0ca]/25 shadow-sm"
-                        : "bg-[#0d2d5f] text-white shadow-sm"
+                        ? "dashboard-primary ring-1 ring-white/15 shadow-sm"
+                        : "dashboard-primary shadow-sm"
                       : isDark
                       ? "text-slate-400 hover:text-white hover:bg-slate-800/60"
                       : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
                   }`}
                 >
+                  <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <div className="flex-1 min-w-0 overflow-hidden">
                     <div className="text-[12px] sm:text-[13px] font-semibold leading-tight truncate">
                       {item.label}
@@ -219,7 +225,7 @@ export default function Sidebar({
               }`}
               title={`${user?.name || "HR User"} • ${roleLabel[user?.role] || "Admin"}`}
             >
-              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-tr from-[#0d2d5f] to-[#8cb6e0] text-white font-extrabold text-[10px] shadow-xs">
+              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-tr from-[#354b60] to-[#59718a] text-white font-extrabold text-[10px] shadow-xs">
                 {initials}
               </div>
             </div>
@@ -238,7 +244,7 @@ export default function Sidebar({
         ) : (
           <div className={`rounded-xl border p-2.5 transition-all ${isDark ? "border-slate-800/90 bg-slate-900/70" : "border-slate-200/90 bg-white"}`}>
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-tr from-[#0d2d5f] to-[#8cb6e0] text-white font-extrabold text-[11px] shadow-sm">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-tr from-[#354b60] to-[#59718a] text-white font-extrabold text-[11px] shadow-sm">
                 {initials}
               </div>
               <div className="flex-1 min-w-0">
@@ -275,7 +281,7 @@ export default function Sidebar({
     <>
       {/* ── DESKTOP FIXED SIDEBAR ── */}
       <aside
-        className={`hidden lg:flex flex-col fixed top-0 bottom-0 left-0 z-40 border-r backdrop-blur-2xl overflow-hidden transition-[width,box-shadow,transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[width] transform-gpu print:hidden ${
+        className={`dashboard-sidebar hidden lg:flex flex-col fixed top-0 bottom-0 left-0 z-40 border-r backdrop-blur-2xl overflow-hidden transition-[width,box-shadow,transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[width] transform-gpu print:hidden ${
           isCollapsed ? "w-[68px]" : "w-[272px]"
         } ${
           isDark
@@ -301,7 +307,7 @@ export default function Sidebar({
 
           {/* Slide-in Drawer */}
           <div
-            className={`fixed top-0 bottom-0 left-0 w-[270px] max-w-[85vw] z-50 border-r backdrop-blur-2xl shadow-2xl transition-transform duration-300 animate-in slide-in-from-left ${
+            className={`dashboard-sidebar fixed top-0 bottom-0 left-0 w-[270px] max-w-[85vw] z-50 border-r backdrop-blur-2xl shadow-2xl transition-transform duration-300 animate-in slide-in-from-left ${
               isDark
                 ? "border-slate-800 bg-slate-950 text-slate-100 shadow-black/80"
                 : "border-slate-200 bg-white text-slate-900 shadow-slate-900/20"

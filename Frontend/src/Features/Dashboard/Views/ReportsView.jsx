@@ -4,10 +4,10 @@ import {
   Printer,
   Building2,
   User,
-  Star,
+  ClipboardCheck,
   Target,
-  CalendarCheck,
-  Clock,
+  CalendarRange,
+  Timer,
   ShieldCheck,
   RefreshCw,
   CheckCircle2,
@@ -122,7 +122,7 @@ export default function ReportsView({
       <div className="print:hidden rounded-2xl p-4 sm:p-5 border flex flex-wrap items-center justify-between gap-4 transition-all card-specular shadow-sm">
         <div className="flex flex-wrap items-center gap-3">
           <span className="text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
-            <FileText className="w-3.5 h-3.5 text-blue-500" />
+            <FileText className="w-3.5 h-3.5 text-slate-500" />
             <span>Scope:</span>
           </span>
 
@@ -131,7 +131,7 @@ export default function ReportsView({
               onClick={() => setReportType("individual")}
               className={`flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer ${
                 reportType === "individual"
-                  ? "bg-white text-blue-700 shadow-xs dark:bg-blue-600 dark:text-white"
+                  ? "bg-white text-slate-700 shadow-xs dark:bg-slate-600 dark:text-white"
                   : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
               }`}
             >
@@ -142,7 +142,7 @@ export default function ReportsView({
               onClick={() => setReportType("overview")}
               className={`flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer ${
                 reportType === "overview"
-                  ? "bg-white text-blue-700 shadow-xs dark:bg-blue-600 dark:text-white"
+                  ? "bg-white text-slate-700 shadow-xs dark:bg-slate-600 dark:text-white"
                   : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
               }`}
             >
@@ -163,7 +163,7 @@ export default function ReportsView({
                 id="emp-report-select"
                 value={selectedEmployeeId}
                 onChange={(e) => setSelectedEmployeeId(e.target.value)}
-                className="rounded-xl border px-3 py-1.5 text-xs font-bold cursor-pointer border-slate-200 bg-white text-slate-800 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                className="rounded-xl border px-3 py-1.5 text-xs font-bold cursor-pointer border-slate-200 bg-white text-slate-800 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-[#59718a]/20"
               >
                 {employeesList.map((emp) => (
                   <option key={emp.employee_id} value={emp.employee_id}>
@@ -177,9 +177,9 @@ export default function ReportsView({
 
         <button
           onClick={handlePrint}
-          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-600 px-4 py-2 text-xs font-bold text-white shadow-md shadow-blue-600/25 hover:from-blue-700 hover:to-cyan-700 active:scale-95 transition-all cursor-pointer ring-1 ring-white/20"
+          className="inline-flex items-center gap-2 rounded-xl dashboard-primary px-4 py-2 text-xs font-bold text-white shadow-md shadow-[#465e77]/25 active:scale-95 transition-all cursor-pointer ring-1 ring-white/20"
         >
-          <Printer className="w-4 h-4 text-blue-100" />
+          <Printer className="w-4 h-4 text-slate-100" />
           <span>Print / Export PDF</span>
         </button>
       </div>
@@ -187,7 +187,7 @@ export default function ReportsView({
       {/* ── Report Document Body (Printable Paper Style) ─────── */}
       {loading ? (
         <div className="flex flex-col items-center justify-center min-h-[400px] rounded-2xl border p-8 card-specular card-specular-light dark:card-specular">
-          <RefreshCw className="h-7 w-7 text-blue-600 animate-spin mb-2" />
+          <RefreshCw className="h-7 w-7 text-slate-600 animate-spin mb-2" />
           <p className="text-xs font-bold text-slate-900 dark:text-white">Compiling executive report dossier...</p>
         </div>
       ) : error ? (
@@ -199,7 +199,7 @@ export default function ReportsView({
           {/* Document Header */}
           <div className="border-b-2 pb-5 mb-6 flex flex-col sm:flex-row items-start justify-between gap-4 border-slate-900 dark:border-slate-700 print:border-slate-900 print:pb-4 print:mb-5">
             <div>
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider mb-1 text-blue-600 dark:text-cyan-400 print:text-blue-700">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider mb-1 text-[#465e77] dark:text-[#b7ccdf] print:text-slate-700">
                 <ShieldCheck className="w-4 h-4" />
                 <span>Enterprise Workforce Performance Audit & Dossier</span>
               </div>
@@ -230,7 +230,7 @@ export default function ReportsView({
               <div className="page-break-avoid rounded-2xl p-4 sm:p-5 border bg-slate-50 border-slate-200/90 dark:bg-slate-950/60 dark:border-slate-800 print:bg-slate-50 print:border-slate-300">
                 <div className="flex items-center justify-between border-b pb-3 mb-3 border-slate-200 dark:border-slate-800 print:border-slate-300">
                   <div className="flex items-center gap-2.5">
-                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-600 text-white font-extrabold text-xs">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-600 text-white font-extrabold text-xs">
                       ID
                     </span>
                     <span className="text-sm font-extrabold text-slate-900 dark:text-white print:text-slate-900">
@@ -247,7 +247,7 @@ export default function ReportsView({
                     <span className="uppercase text-[10px] font-bold text-slate-400 dark:text-slate-500 print:text-slate-500">
                       Employee ID
                     </span>
-                    <p className="font-bold font-metric text-sm mt-0.5 text-blue-600 dark:text-cyan-400 print:text-blue-800">
+                    <p className="font-bold font-metric text-sm mt-0.5 text-[#465e77] dark:text-[#b7ccdf] print:text-slate-800">
                       {employeeData.employee.employee_id}
                     </p>
                   </div>
@@ -323,9 +323,9 @@ export default function ReportsView({
                   <div className="p-4 rounded-xl border bg-white border-slate-200 dark:bg-slate-950/60 dark:border-slate-800 print:bg-slate-50 print:border-slate-300">
                     <span className="text-[10px] font-bold uppercase flex items-center justify-between text-slate-400 dark:text-slate-500 print:text-slate-600">
                       <span>Avg Rating</span>
-                      <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500/20" />
+                      <ClipboardCheck className="w-3.5 h-3.5" />
                     </span>
-                    <p className="text-2xl font-black font-metric mt-1 text-blue-600 dark:text-cyan-400 print:text-blue-800">
+                    <p className="text-2xl font-black font-metric mt-1 text-[#465e77] dark:text-[#b7ccdf] print:text-slate-800">
                       {employeeData.summary.avgRating} <span className="text-xs font-medium text-slate-400 print:text-slate-500">/ 5.0</span>
                     </p>
                     <span className="text-[10px] text-slate-500 dark:text-slate-400 print:text-slate-600">
@@ -336,9 +336,9 @@ export default function ReportsView({
                   <div className="p-4 rounded-xl border bg-white border-slate-200 dark:bg-slate-950/60 dark:border-slate-800 print:bg-slate-50 print:border-slate-300">
                     <span className="text-[10px] font-bold uppercase flex items-center justify-between text-slate-400 dark:text-slate-500 print:text-slate-600">
                       <span>Goals Completed</span>
-                      <Target className="w-3.5 h-3.5 text-cyan-500" />
+                      <Target className="w-3.5 h-3.5 text-slate-500" />
                     </span>
-                    <p className="text-2xl font-black font-metric mt-1 text-cyan-600 dark:text-cyan-400 print:text-cyan-800">
+                    <p className="text-2xl font-black font-metric mt-1 text-slate-600 dark:text-slate-400 print:text-slate-800">
                       {employeeData.summary.avgGoals}%
                     </p>
                     <span className="text-[10px] text-slate-500 dark:text-slate-400 print:text-slate-600">
@@ -349,7 +349,7 @@ export default function ReportsView({
                   <div className="p-4 rounded-xl border bg-white border-slate-200 dark:bg-slate-950/60 dark:border-slate-800 print:bg-slate-50 print:border-slate-300">
                     <span className="text-[10px] font-bold uppercase flex items-center justify-between text-slate-400 dark:text-slate-500 print:text-slate-600">
                       <span>Attendance Rate</span>
-                      <CalendarCheck className="w-3.5 h-3.5 text-emerald-500" />
+                      <CalendarRange className="w-3.5 h-3.5 text-emerald-500" />
                     </span>
                     <p className="text-2xl font-black font-metric mt-1 text-emerald-600 dark:text-emerald-400 print:text-emerald-800">
                       {employeeData.summary.avgAttendance}%
@@ -362,7 +362,7 @@ export default function ReportsView({
                   <div className="p-4 rounded-xl border bg-white border-slate-200 dark:bg-slate-950/60 dark:border-slate-800 print:bg-slate-50 print:border-slate-300">
                     <span className="text-[10px] font-bold uppercase flex items-center justify-between text-slate-400 dark:text-slate-500 print:text-slate-600">
                       <span>On-Time Tasks</span>
-                      <Clock className="w-3.5 h-3.5 text-teal-500" />
+                      <Timer className="w-3.5 h-3.5 text-teal-500" />
                     </span>
                     <p className="text-2xl font-black font-metric mt-1 text-teal-600 dark:text-teal-400 print:text-teal-800">
                       {employeeData.summary.onTimeRate}%
@@ -396,8 +396,8 @@ export default function ReportsView({
                           <tr key={r.review_id}>
                             <td className="p-3 font-bold text-slate-900 dark:text-white print:text-slate-900">{r.review_period}</td>
                             <td className="p-3 text-slate-600 dark:text-slate-400 print:text-slate-700">{formatDate(r.review_date)}</td>
-                            <td className="p-3 font-bold text-blue-600 dark:text-cyan-400 print:text-blue-800">{r.rating_out_of_5}</td>
-                            <td className="p-3 font-semibold text-cyan-600 dark:text-cyan-400 print:text-cyan-800">{r.goals_completed_percent}%</td>
+                            <td className="p-3 font-bold text-[#465e77] dark:text-[#b7ccdf] print:text-slate-800">{r.rating_out_of_5}</td>
+                            <td className="p-3 font-semibold text-slate-600 dark:text-slate-400 print:text-slate-800">{r.goals_completed_percent}%</td>
                             <td className="p-3 font-sans text-slate-700 dark:text-slate-300 print:text-slate-800">{r.review_summary}</td>
                           </tr>
                         ))
@@ -496,7 +496,7 @@ export default function ReportsView({
                                   t.status === "Completed"
                                     ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300"
                                     : t.status === "In Progress"
-                                    ? "bg-blue-100 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300"
+                                    ? "bg-slate-100 text-slate-700 dark:bg-slate-950/60 dark:text-slate-300"
                                     : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400"
                                 }`}
                               >
@@ -562,7 +562,7 @@ export default function ReportsView({
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   <div className="p-4 rounded-xl border bg-white border-slate-200 dark:bg-slate-950/60 dark:border-slate-800 print:bg-slate-50 print:border-slate-300">
                     <span className="text-[10px] font-bold uppercase text-slate-400 dark:text-slate-500 print:text-slate-600">Total Workforce</span>
-                    <p className="text-2xl font-black font-metric mt-1 text-blue-600 dark:text-cyan-400 print:text-blue-800">
+                    <p className="text-2xl font-black font-metric mt-1 text-[#465e77] dark:text-[#b7ccdf] print:text-slate-800">
                       {overviewData.kpis.total_employees}
                     </p>
                     <span className="text-[10px] text-slate-500 dark:text-slate-400 print:text-slate-600">{overviewData.kpis.active_employees} active status</span>
@@ -617,7 +617,7 @@ export default function ReportsView({
                         <tr key={row.department}>
                           <td className="p-3 font-bold font-sans text-slate-900 dark:text-white print:text-slate-900">{row.department}</td>
                           <td className="p-3 text-right text-slate-700 dark:text-slate-300 print:text-slate-700">{row.employee_count}</td>
-                          <td className="p-3 text-right font-bold text-blue-600 dark:text-cyan-400 print:text-blue-800">{row.avg_rating}</td>
+                          <td className="p-3 text-right font-bold text-[#465e77] dark:text-[#b7ccdf] print:text-slate-800">{row.avg_rating}</td>
                           <td className="p-3 text-right text-slate-700 dark:text-slate-300 print:text-slate-700">{row.avg_goals_completed}%</td>
                           <td className="p-3 text-right font-semibold text-emerald-600 dark:text-emerald-400 print:text-emerald-800">{row.avg_attendance_rate}%</td>
                           <td className="p-3 text-right text-slate-600 dark:text-slate-400 print:text-slate-700">{row.total_tasks}</td>
